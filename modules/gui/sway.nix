@@ -15,10 +15,10 @@
         VISUAL = lib.mkDefault "kate";
       };
       systemPackages = with pkgs; [
-        greetd.tuigreet
         grim
         mako
         slurp
+        tuigreet
         wl-clipboard
       ];
     };

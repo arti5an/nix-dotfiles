@@ -8,9 +8,5 @@
 
   config = lib.mkIf config.appsmith.dev.adb {
     programs.adb.enable = true;
-
-    services.udev.packages = [
-      pkgs.android-udev-rules
-    ];
   };
 }

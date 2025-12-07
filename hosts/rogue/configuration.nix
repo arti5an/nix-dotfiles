@@ -15,6 +15,7 @@
 
   boot = {
     binfmt.emulatedSystems = ["aarch64-linux"];
+    initrd.luks.devices."luks-766b52d1-3750-4071-bc80-12062fad8cce".device = "/dev/disk/by-uuid/766b52d1-3750-4071-bc80-12062fad8cce";
     kernelPackages = pkgs.linuxPackages_latest;
   };
 

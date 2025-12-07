@@ -5,7 +5,7 @@
 }: {
   config = {
     # Use the ssh agent
-    programs.ssh.startAgent = lib.mkDefault true;
+    # programs.ssh.startAgent = lib.mkDefault true;
 
     services = {
       # Enable avahi for service discovery
@@ -22,7 +22,7 @@
       lvm.enable = lib.mkDefault true;
 
       # Enable the OpenSSH daemon
-      openssh.enable = lib.mkDefault true;
+      # openssh.enable = lib.mkDefault true;
 
       # Enable the smart monitoring daemon
       smartd.enable = lib.mkDefault true;

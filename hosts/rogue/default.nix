@@ -11,7 +11,7 @@
   config.appsmith = {
     nix = {
       allowUnfree = true;
-      stateVersion = "24.05";
+      stateVersion = "25.11";
     };
 
     dev = {
@@ -20,7 +20,7 @@
     };
 
     experiments = {
-      enable = true;
+      enable = false;
       calibre-web.enable = false;
     };
 
@@ -38,7 +38,7 @@
 
     gui = {
       enable = true;
-      sway.enable = true;
+      gnome.enable = true;
     };
 
     sound.enable = true;

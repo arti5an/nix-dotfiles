@@ -11,17 +11,22 @@
   config = lib.mkIf config.appsmith.gui.enable {
     environment.systemPackages = with pkgs; [
       firefox
-      glxinfo
       google-chrome
-      (nerdfonts.override {
-        fonts = ["FiraCode" "Hack" "Hasklig" "JetBrainsMono" "Meslo"];
-      })
+      mesa-demos
       orca
       thunderbird
       wezterm
     ];
 
-    fonts.enableDefaultPackages = lib.mkDefault true;
+    fonts = {
+      enableDefaultPackages = lib.mkDefault true;
+      packages = with pkgs.nerd-fonts; [
+        fira-code
+        hack
+        jetbrains-mono
+        meslo-lg
+      ];
+    };
 
     hardware.graphics.enable = lib.mkDefault true;
 

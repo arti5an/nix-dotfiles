@@ -6,7 +6,6 @@
   options.appsmith.sound.enable = lib.mkEnableOption "sound, using pipewire";
 
   config = lib.mkIf config.appsmith.sound.enable {
-    hardware.pulseaudio.enable = lib.mkOverride 990 false;
     security.rtkit.enable = lib.mkDefault true;
     services.pipewire = {
       enable = lib.mkDefault true;

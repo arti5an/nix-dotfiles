@@ -2,8 +2,8 @@
   description = "My NixOS Flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-24.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL/main";
@@ -17,21 +17,21 @@
 
   outputs = {
     nixpkgs,
-    nixpkgs-stable,
+    nixpkgs-unstable,
     home-manager,
     ...
   } @ inputs: let
     commonModules = [
-      home-manager.nixosModule
+      # home-manager.nixosModules
       ./modules
     ];
     nixosSystem = system: name: let
       inherit (import nixpkgs {inherit system;}) lib;
-      pkgs-stable = import nixpkgs-stable {inherit system;};
+      pkgs-unstable = import nixpkgs-unstable {inherit system;};
     in
       nixpkgs.lib.nixosSystem {
         inherit lib system;
-        specialArgs = {inherit inputs pkgs-stable;};
+        specialArgs = {inherit inputs pkgs-unstable;};
         modules = commonModules ++ [./hosts/${name}];
       };
     supportedSystems = ["aarch64-linux" "x86_64-linux"];
